@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>页面走丢了 · 汐舟</title>
+  <style>
+    :root { --bg: #FBFBFA; --ink: #1A1A19; --muted: #6B6A67; --accent: #A03A22; --hairline: #EAEAEA; --serif: 'Songti SC', 'SimSun', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .box { text-align: center; padding: 40px; }
+    .code { font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+    h1 { font-weight: 400; font-size: clamp(30px, 5vw, 46px); letter-spacing: -0.02em; margin: 14px 0 10px; }
+    p { color: var(--muted); font-size: 15px; margin: 0 0 26px; }
+    a { color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    a:hover { opacity: 0.75; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="code">404 · NOT FOUND</div>
+    <h1>这页走丢了，像一句没写完的句子。</h1>
+    <p>5 秒后自动回到首页，或点下面直接回去。</p>
+    <a id="homeLink" href="./">回到首页 →</a>
+  </div>
+  <script>
+    (function () {
+      var p = (location.pathname || '/').split('/');
+      var root = '/' + (p[1] || '') + '/';
+      var l = document.getElementById('homeLink');
+      if (l) l.href = root;
+      setTimeout(function () { location.href = root; }, 5000);
+    })();
+  </script>
+</body>
+</html>
