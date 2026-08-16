@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&family=LXGW+Wenkai&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet" />
   <!--
     Discovery:
-      deliverable: 汐舟主页 v1.15.1（2026.08.16）— 基于 v1.15 仅撤销随笔区纸页底，其余完全一致
+      deliverable: 汐舟主页 v1.15.2（2026.08.16）— 基于 v1.15.1 修复科技皮穿越区三角形消失
   -->
   <style>
     @font-face {
@@ -1753,6 +1753,13 @@
             scene3.add(pts3);
             (function render3d() {
               requestAnimationFrame(render3d);
+              /* 皮肤从文艺切到科技时，穿越区由隐藏变可见，画布需重建尺寸（修复三角形消失） */
+              var _stW = Math.round(stage.clientWidth), _stH = Math.round(stage.clientHeight);
+              if (_stW > 0 && _stH > 0 && (renderer3.domElement.width !== Math.round(_stW * renderer3.getPixelRatio()) || renderer3.domElement.height !== Math.round(_stH * renderer3.getPixelRatio()))) {
+                renderer3.setSize(_stW, _stH);
+                cam3.aspect = _stW / _stH;
+                cam3.updateProjectionMatrix();
+              }
               if (tri3d) {
                 var s3 = 0.25 + jp * 9;
                 tri3d.scale.set(s3, s3, s3);
